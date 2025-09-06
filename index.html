@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Playground</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        /* ✅ Default: mobile (scrollable) */
+        #container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .editor-box {
+            flex: 0 0 80%;
+            /* show ~80% of width */
+            min-width: 320px;
+            background: #111;
+            border-radius: 8px;
+            color: #fff;
+            scroll-snap-align: center;
+        }
+
+        /* Hide scrollbar */
+        #container::-webkit-scrollbar {
+            display: none;
+        }
+
+        #container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* ✅ Desktop (≥1024px): old non-scroll style */
+        @media (min-width: 1024px) {
+            #container {
+                overflow-x: hidden;
+                /* remove scroll */
+                justify-content: center;
+                /* center content */
+            }
+
+            .editor-box {
+                flex: 1;
+                /* take equal space */
+                min-width: unset;
+                /* allow shrinking */
+                scroll-snap-align: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header">
+        <h1 style="color: #fff; font-size: 28px; font-weight: 800;">
+            Play<span style="color: #ffd500; font-weight: 800;">JS</span>
+        </h1>
+        <h6 style="color: #fff;">&copy; Pushkar Sharma</h6>
+        <!-- <nav>
+            <ul>
+                <li>Cards</li>
+                <li>Buttons</li>
+                <li>Connect</li>
+            </ul>
+        </nav> -->
+    </header>
+
+    <!-- Editors -->
+    <section style="background-color: #000; padding: 10px;">
+        <div id="container">
+            <div class="editor-box">
+                <h4 style="background-color: #0069bf; font-weight: 600;">style.css</h4>
+                <div class="editor-container">
+                    <div class="line-numbers" id="css-lines"></div>
+                    <textarea id="css-code">h1 { color: red; }</textarea>
+                </div>
+            </div>
+
+            <div class="editor-box">
+                <h4 style="background-color: #fc470a; font-weight: 600;">index.html</h4>
+                <div class="editor-container">
+                    <div class="line-numbers" id="html-lines"></div>
+                    <textarea id="html-code"><h1>Hello World</h1></textarea>
+                </div>
+            </div>
+
+            <div class="editor-box">
+                <h4 style="background-color: #ffd500; font-weight: 600;">script.js</h4>
+                <div class="editor-container">
+                    <div class="line-numbers" id="js-lines"></div>
+                    <textarea id="js-code">console.log("Hello from JS");</textarea>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+    <!-- Preview -->
+    <div id="frame">
+        <iframe src="" id="preview" frameborder="1"></iframe>
+    </div>
+
+    <!-- JS code -->
+    <script>
+        const htmlCode = document.getElementById('html-code');
+        const cssCode = document.getElementById('css-code');
+        const jsCode = document.getElementById('js-code');
+        let debounceTimer;
+
+        // Function to update preview
+        function runCode() {
+            const html = htmlCode.value;
+            const css = `<style>${cssCode.value}</style>`;
+            // Wrap user JS in DOMContentLoaded to ensure elements exist
+            const js = `<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                ${jsCode.value}
+            } catch(e) {
+                console.error(e);
+            }
+        });
+        <\/script>`;
+
+            const finalCode = html + css + js;
+
+            const output = document.getElementById('preview');
+            output.contentDocument.open();
+            output.contentDocument.write(finalCode);
+            output.contentDocument.close();
+        }
+
+        function autoUpdate() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(runCode, 500);
+        }
+
+        htmlCode.addEventListener("input", autoUpdate);
+        cssCode.addEventListener("input", autoUpdate);
+        jsCode.addEventListener("input", autoUpdate);
+
+        runCode();
+
+        // Line numbers function
+        function updateLineNumbers(textarea, lineNumbers) {
+            const lines = textarea.value.split("\n").length;
+            lineNumbers.innerHTML = "";
+            for (let i = 1; i <= lines; i++) {
+                const line = document.createElement("div");
+                line.textContent = i;
+                lineNumbers.appendChild(line);
+            }
+        }
+
+        function syncScroll(textarea, lineNumbers) {
+            lineNumbers.scrollTop = textarea.scrollTop;
+        }
+
+        const htmlLines = document.getElementById("html-lines");
+        const cssLines = document.getElementById("css-lines");
+        const jsLines = document.getElementById("js-lines");
+
+        [[htmlCode, htmlLines], [cssCode, cssLines], [jsCode, jsLines]].forEach(([ta, ln]) => {
+            updateLineNumbers(ta, ln);
+            ta.addEventListener("input", () => updateLineNumbers(ta, ln));
+            ta.addEventListener("scroll", () => syncScroll(ta, ln));
+        });
+
+        // ✅ Auto-center HTML editor on load
+        window.addEventListener("load", () => {
+            const container = document.getElementById("container");
+            const htmlBox = document.querySelectorAll(".editor-box")[1]; // 2nd = HTML
+            const offset = htmlBox.offsetLeft - (container.clientWidth - htmlBox.clientWidth) / 2;
+            container.scrollLeft = offset;
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    /* background-color: #000; */
+}
+
+
+#container {
+    display: flex;
+    width: 100%;
+    height: auto;
+    padding: 4px;
+    /* border: 20px solid purple; */
+    justify-content: space-evenly;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+#header {
+    /* display: flex;
+    justify-content: space-between;
+    align-items: center;*/
+    background-color: black;
+    border-bottom: 1px solid grey; 
+    position: sticky;
+    padding: 7px;
+    text-align: center;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+}
+
+.editor-box {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 400px;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.editor-box h4 {
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 14px;
+    background: #f4f4f4;
+    border-bottom: 1px solid #ccc;
+    border-radius: 6px 6px 0 0;
+    display: inline-block;
+
+}
+
+.editor-container {
+    display: flex;
+    flex-direction: row;
+    font-family: monospace;
+    height: 300px;
+
+}
+
+.line-numbers {
+    background: #f4f4f4;
+    color: #7b7b7b;
+    padding: 10px 5px;
+    text-align: right;
+    user-select: none;
+    border-right: 1px solid #ccc;
+    overflow: hidden;
+
+    background-color: #010018;
+}
+
+.line-numbers div {
+    height: 1.2em;
+}
+
+.editor-box textarea {
+    resize: none;
+    overflow: auto;
+    width: 100%;
+    height: 300px;
+    border: none;
+    padding: 10px;
+    font-family: monospace;
+    box-sizing: border-box;
+    color: #fff;
+    outline: none;
+    background-color: #010018;
+}
+
+#frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 10px;
+    background-color: #fff;
+}
+
+#preview {
+    width: 100%;
+    height: 800px;
+    border: 0.5px solid grey;
+}
